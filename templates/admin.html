@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}管理后台 - 个人博客{% endblock %}
+
+{% block content %}
+<!-- Page Header-->
+<header class="masthead" style="background-image: url('/static/assets/img/home-bg.jpg')">
+    <div class="container position-relative px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+            <div class="col-md-10 col-lg-8 col-xl-7">
+                <div class="site-heading">
+                    <h1>管理后台</h1>
+                    <span class="subheading">创建和管理博客文章</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<!-- Main Content-->
+<div class="container px-4 px-lg-5">
+    <div class="row gx-4 gx-lg-5 justify-content-center">
+        <div class="col-md-10 col-lg-8 col-xl-7">
+            <div class="my-5">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="mb-0">创建新文章</h2>
+                    <div>
+                        <a href="/admin/messages" class="btn btn-outline-primary me-2">
+                            <i class="fas fa-envelope"></i> 查看留言
+                            {% if total_messages and total_messages > 0 %}
+                            <span class="badge bg-primary">{{ total_messages }}</span>
+                            {% endif %}
+                        </a>
+                        <a href="/admin/comments" class="btn btn-outline-info me-2">
+                            <i class="fas fa-comments"></i> 评论管理
+                            {% if total_comments and total_comments > 0 %}
+                            <span class="badge bg-info">{{ total_comments }}</span>
+                            {% endif %}
+                        </a>
+                        <a href="/admin/change-password" class="btn btn-outline-warning">
+                            <i class="fas fa-key"></i> 修改密码
+                        </a>
+                    </div>
+                </div>
+                {% if message %}
+                <div class="alert alert-{{ 'success' if message_type == 'success' else 'danger' }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                {% endif %}
+                
+                <form id="postForm" method="POST" action="/admin/create">
+                    <div class="form-floating mb-3">
+                        <input class="form-control" id="title" name="title" type="text" placeholder="请输入文章标题" required />
+                        <label for="title">文章标题 *</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input class="form-control" id="subtitle" name="subtitle" type="text" placeholder="请输入副标题（可选）" />
+                        <label for="subtitle">副标题（可选）</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input class="form-control" id="category" name="category" type="text" placeholder="请输入分类（可选）" list="categories" />
+                        <label for="category">分类（可选）</label>
+                        <datalist id="categories">
+                            {% for cat in categories %}
+                            <option value="{{ cat }}">
+                            {% endfor %}
+                        </datalist>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input class="form-control" id="author" name="author" type="text" placeholder="请输入作者" value="Admin" />
+                        <label for="author">作者</label>
+                    </div>
+                    <div class="mb-3">
+                        <label for="content" class="form-label">文章内容 *</label>
+                        <textarea class="form-control" id="content" name="content" rows="15" placeholder="请输入文章内容..." required></textarea>
+                    </div>
+                    <button class="btn btn-primary text-uppercase" type="submit">发布文章</button>
+                    <a href="/" class="btn btn-secondary text-uppercase ms-2">返回首页</a>
+                </form>
+            </div>
+            
+            <hr class="my-5" />
+            
+            <div class="my-5">
+                <h2 class="mb-4">现有文章列表</h2>
+                {% if posts %}
+                    <div class="list-group">
+                        {% for post in posts %}
+                        <div class="list-group-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h5 class="mb-1">{{ post.title }}</h5>
+                                <small>{{ post.created_at.strftime('%Y-%m-%d') }}</small>
+                            </div>
+                            {% if post.subtitle %}
+                            <p class="mb-1 text-muted">{{ post.subtitle }}</p>
+                            {% endif %}
+                            <div class="mt-2">
+                                <a href="/post/{{ post.id }}" class="btn btn-sm btn-outline-primary">查看</a>
+                                <a href="/admin/edit/{{ post.id }}" class="btn btn-sm btn-outline-warning">编辑</a>
+                                <form method="POST" action="/admin/delete/{{ post.id }}" style="display: inline;" onsubmit="return confirm('确定要删除这篇文章吗？');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">删除</button>
+                                </form>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted">还没有文章，创建第一篇吧！</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

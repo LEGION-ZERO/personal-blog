@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}首页 - 个人博客{% endblock %}
+
+{% block content %}
+<!-- Page Header-->
+<header class="masthead" style="background-image: url('/static/assets/img/home-bg.jpg')">
+    <div class="container position-relative px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+            <div class="col-md-10 col-lg-8 col-xl-7">
+                <div class="site-heading">
+                    <h1>我的博客</h1>
+                    <span class="subheading">分享生活，记录成长</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<!-- Main Content-->
+<div class="container px-4 px-lg-5">
+    <div class="row gx-4 gx-lg-5 justify-content-center">
+        <div class="col-md-10 col-lg-8 col-xl-7">
+            <!-- 搜索和分类筛选 -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <form method="GET" action="/" class="mb-3">
+                        <div class="row g-2 align-items-end">
+                            <div class="col-md-5">
+                                <label for="search-input" class="form-label mb-1 small text-muted">搜索文章</label>
+                                <input type="text" class="form-control" id="search-input" name="search" placeholder="输入关键词（标题或内容）..." value="{{ search_term or '' }}">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="category-select" class="form-label mb-1 small text-muted">分类筛选</label>
+                                <select class="form-select" id="category-select" name="category" onchange="this.form.submit()">
+                                    <option value="">所有分类</option>
+                                    {% for cat in categories %}
+                                    <option value="{{ cat }}" {% if current_category == cat %}selected{% endif %}>{{ cat }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-3 d-flex align-items-end">
+                                <button type="submit" class="btn btn-primary w-100 d-flex align-items-center justify-content-center" style="height: 38px; font-size: 1rem;">搜索</button>
+                            </div>
+                        </div>
+                    </form>
+                    {% if search_term or current_category %}
+                    <div class="d-flex align-items-center">
+                        <span class="text-muted me-2">筛选条件：</span>
+                        {% if search_term %}
+                        <span class="badge bg-info me-2">搜索: {{ search_term }}</span>
+                        {% endif %}
+                        {% if current_category %}
+                        <span class="badge bg-primary me-2">分类: {{ current_category }}</span>
+                        {% endif %}
+                        <a href="/" class="btn btn-sm btn-outline-secondary">清除筛选</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            {% if posts %}
+                {% for post in posts %}
+                <!-- Post preview-->
+                <div class="post-preview">
+                    <a href="/post/{{ post.id }}">
+                        <h2 class="post-title">{{ post.title }}</h2>
+                        {% if post.subtitle %}
+                        <h3 class="post-subtitle">{{ post.subtitle }}</h3>
+                        {% endif %}
+                    </a>
+                    <p class="post-meta">
+                        发布于
+                        <a href="#!">{{ post.author }}</a>
+                        {{ post.created_at.strftime('%Y年%m月%d日') }}
+                        {% if post.category %}
+                        | <span class="badge bg-secondary">{{ post.category }}</span>
+                        {% endif %}
+                    </p>
+                </div>
+                <!-- Divider-->
+                <hr class="my-4" />
+                {% endfor %}
+            {% else %}
+                <div class="post-preview">
+                    <h2 class="post-title">暂无文章</h2>
+                    <p class="post-meta">还没有发布任何文章，快去创建第一篇吧！</p>
+                </div>
+            {% endif %}
+            
+            <!-- Pager-->
+            {% if total_pages > 1 %}
+            <div class="d-flex justify-content-between mb-4">
+                <div>
+                    {% if has_prev %}
+                    <a class="btn btn-primary text-uppercase" href="/?page={{ current_page - 1 }}{% if current_category %}&category={{ current_category }}{% endif %}{% if search_term %}&search={{ search_term }}{% endif %}">← 上一页</a>
+                    {% endif %}
+                </div>
+                <div class="align-self-center">
+                    <span class="text-muted">第 {{ current_page }} 页 / 共 {{ total_pages }} 页（共 {{ total_posts }} 篇文章）</span>
+                </div>
+                <div>
+                    {% if has_next %}
+                    <a class="btn btn-primary text-uppercase" href="/?page={{ current_page + 1 }}{% if current_category %}&category={{ current_category }}{% endif %}{% if search_term %}&search={{ search_term }}{% endif %}">更多文章 →</a>
+                    {% endif %}
+                </div>
+            </div>
+            {% elif total_posts > 0 %}
+            <div class="d-flex justify-content-end mb-4">
+                <span class="text-muted">共 {{ total_posts }} 篇文章</span>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+

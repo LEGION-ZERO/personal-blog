@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}编辑文章 - 个人博客{% endblock %}
+
+{% block content %}
+<!-- Page Header-->
+<header class="masthead" style="background-image: url('/static/assets/img/home-bg.jpg')">
+    <div class="container position-relative px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+            <div class="col-md-10 col-lg-8 col-xl-7">
+                <div class="site-heading">
+                    <h1>编辑文章</h1>
+                    <span class="subheading">修改博客文章内容</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<!-- Main Content-->
+<div class="container px-4 px-lg-5">
+    <div class="row gx-4 gx-lg-5 justify-content-center">
+        <div class="col-md-10 col-lg-8 col-xl-7">
+            <div class="my-5">
+                {% if message %}
+                <div class="alert alert-{{ 'success' if message_type == 'success' else 'danger' }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                {% endif %}
+                
+                <form id="postForm" method="POST" action="/admin/edit/{{ post.id }}">
+                    <div class="form-floating mb-3">
+                        <input class="form-control" id="title" name="title" type="text" value="{{ post.title }}" required />
+                        <label for="title">文章标题 *</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input class="form-control" id="subtitle" name="subtitle" type="text" value="{{ post.subtitle or '' }}" />
+                        <label for="subtitle">副标题（可选）</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input class="form-control" id="category" name="category" type="text" placeholder="请输入分类（可选）" value="{{ post.category or '' }}" list="categories" />
+                        <label for="category">分类（可选）</label>
+                        <datalist id="categories">
+                            {% for cat in categories %}
+                            <option value="{{ cat }}">
+                            {% endfor %}
+                        </datalist>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input class="form-control" id="author" name="author" type="text" value="{{ post.author }}" />
+                        <label for="author">作者</label>
+                    </div>
+                    <div class="mb-3">
+                        <label for="content" class="form-label">文章内容 *</label>
+                        <textarea class="form-control" id="content" name="content" rows="15" required>{{ post.content }}</textarea>
+                    </div>
+                    <button class="btn btn-primary text-uppercase" type="submit">保存修改</button>
+                    <a href="/admin" class="btn btn-secondary text-uppercase ms-2">返回管理</a>
+                    <a href="/post/{{ post.id }}" class="btn btn-outline-primary text-uppercase ms-2">查看文章</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}联系我 - 个人博客{% endblock %}
+
+{% block content %}
+<!-- Page Header-->
+<header class="masthead" style="background-image: url('/static/assets/img/contact-bg.jpg')">
+    <div class="container position-relative px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+            <div class="col-md-10 col-lg-8 col-xl-7">
+                <div class="page-heading">
+                    <h1>联系我</h1>
+                    <span class="subheading">有问题？我有答案。</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<!-- Main Content-->
+<main class="mb-4">
+    <div class="container px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+            <div class="col-md-10 col-lg-8 col-xl-7">
+                <p>想要联系我？请填写下面的表单，我会尽快回复您！</p>
+                <div class="my-5">
+                    <form id="contactForm" method="POST" action="/contact">
+                        <div class="form-floating">
+                            <input class="form-control" id="name" name="name" type="text" placeholder="请输入您的姓名..." required />
+                            <label for="name">姓名</label>
+                        </div>
+                        <div class="form-floating">
+                            <input class="form-control" id="email" name="email" type="email" placeholder="请输入您的邮箱..." required />
+                            <label for="email">邮箱地址</label>
+                        </div>
+                        <div class="form-floating">
+                            <input class="form-control" id="phone" name="phone" type="tel" placeholder="请输入您的电话号码..." />
+                            <label for="phone">电话号码</label>
+                        </div>
+                        <div class="form-floating">
+                            <textarea class="form-control" id="message" name="message" placeholder="请输入您的留言..." style="height: 12rem" required></textarea>
+                            <label for="message">留言</label>
+                        </div>
+                        <br />
+                        {% if message %}
+                        <div class="alert alert-{{ 'success' if message_type == 'success' else 'danger' }}" role="alert">
+                            {{ message }}
+                        </div>
+                        {% endif %}
+                        <!-- Submit Button-->
+                        <button class="btn btn-primary text-uppercase" id="submitButton" type="submit">发送</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
+
